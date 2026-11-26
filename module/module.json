@@ -1,0 +1,16 @@
+{
+  "title": "SSH server",
+  "type": "switch",
+  "status": "p=$(cat /var/run/sshd.pid 2>/dev/null) && grep -qs sshd /proc/$p/cmdline",
+  "start": "echo '/etc/init.d/ssh start' | sudo gainroot >/dev/null 2>&1",
+  "stop": "echo '/etc/init.d/ssh stop' | sudo gainroot >/dev/null 2>&1",
+  "info": "ifconfig | sed -n 's/.*inet addr:\\([0-9.]*\\).*/ssh user@\\1/p' | grep -v @127\\.",
+  "ready": "nc -w 1 127.0.0.1 22 < /dev/null > /dev/null",
+  "deed": "ssh_toggle",
+  "deeds": {
+    "ssh_toggle": {
+      "group": "modules",
+      "xp": 2
+    }
+  }
+}
